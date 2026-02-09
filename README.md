@@ -1,117 +1,257 @@
-# 🏢 HRMS Lite - Human Resource Management System
+# HRMS Lite - Human Resource Management System
 
-A lightweight, production-ready internal HR system for managing employees and tracking daily attendance. Built with modern technologies for simplicity and reliability.
+## Overview
 
-## 📸 Features
+HRMS Lite is a lightweight, full-stack web application designed for managing employee records and tracking daily attendance. This project demonstrates end-to-end full-stack development skills including frontend development, backend API design, database modeling, error handling, and deployment.
 
-- ✅ **Employee Management**
-  - Add new employees with ID, name, email, and department
-  - View all employees in a table format
-  - Delete employees
-  - Unique validation for Employee ID and Email
+The application is built for simplicity and usability, focusing on essential HR operations with a clean, professional interface.
 
-- ✅ **Attendance Management**
-  - Mark attendance (Present/Absent) for employees
-  - One record per employee per date
-  - Track attendance history
-  - Add optional remarks
+## Features
 
-- ✅ **Production-Ready**
-  - RESTful API with proper HTTP status codes
-  - Server-side validation
-  - Centralized error handling
-  - CORS enabled
-  - Environment variable configuration
-  - Deployable on Render, Railway, Vercel, Netlify
+### ✅ Employee Management
+- **Add employees** with Employee ID, Full Name, Email, Phone, Department, Position, Salary, and Hire Date
+- **View all employees** in a responsive table format
+- **Edit employee** information
+- **Delete employees** from the system
+- **Unique validation** for Employee ID and Email
+- **Server-side validation** for all inputs
 
-## 🔧 Tech Stack
+### ✅ Attendance Management
+- **Mark attendance** for employees with Date and Status (Present/Absent/Leave)
+- **One record per employee per date** (enforced by unique compound index)
+- **View attendance records** with employee details
+- **Edit attendance** status and notes
+- **Delete attendance** records
+- **Attendance history** per employee
 
-### Backend
-- **Node.js** - JavaScript runtime
-- **Express.js** - Web framework
-- **MongoDB** - NoSQL database
-- **Mongoose** - MongoDB ODM
+### ✅ Professional UI
+- Clean, intuitive layout with proper spacing
+- Responsive design for all devices
+- Meaningful UI states (loading, empty states, errors)
+- Reusable, modular components
+- Professional typography and consistent styling
+- Smooth user experience
+
+### ✅ Production-Ready
+- RESTful API with proper HTTP status codes
+- Comprehensive server-side validation
+- Centralized error handling
+- CORS enabled for cross-origin requests
+- Environment variable configuration
+- Proper database indexing
+
+## Tech Stack
 
 ### Frontend
-- **React 18** - UI library
-- **Vite** - Build tool
-- **Tailwind CSS** - Utility-first CSS framework
-- **Fetch API** - HTTP client
+- **React 18** - UI library for building interactive interfaces
+- **Vite** - Fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework for styling
+- **Fetch API** - Native HTTP client for API calls
 
-### Environment & Tools
-- **dotenv** - Environment variable management
-- **CORS** - Cross-origin resource sharing
-- **Nodemon** - Development server auto-reload
+### Backend
+- **Python 3.9+** - Programming language
+- **Django** - Web framework
+- **Django REST Framework** - API development toolkit
+- **MongoEngine** - MongoDB ODM (Object Document Mapper)
+- **MongoDB** - NoSQL database for data persistence
 
-## 📂 Project Structure
+### Database
+- **MongoDB** - NoSQL database
+- Unique indexes on Employee ID and Email
+- Compound unique index on (employee_id, date) for attendance
+
+### Deployment
+- **Render** - Backend deployment platform
+- **Vercel** - Frontend deployment platform
+- **MongoDB Atlas** - Cloud MongoDB (optional)
+
+## Project Structure
 
 ```
 HRMS/
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── database.js          # MongoDB connection
-│   │   ├── models/
-│   │   │   ├── Employee.js          # Employee schema
-│   │   │   └── Attendance.js        # Attendance schema
-│   │   ├── controllers/
-│   │   │   ├── employeeController.js
-│   │   │   └── attendanceController.js
-│   │   ├── routes/
-│   │   │   ├── employeeRoutes.js
-│   │   │   └── attendanceRoutes.js
-│   │   ├── middleware/
-│   │   │   └── errorHandler.js
-│   │   ├── utils/
-│   │   │   └── validators.js
-│   │   └── server.js                # Express app entry point
-│   ├── package.json
-│   ├── .env.sample
-│   └── .gitignore
+├── backend/                  ← Django Backend (Python)
+│   ├── hrms_project/         ← Django project settings
+│   │   ├── settings.py       ← Django configuration
+│   │   ├── urls.py           ← API routes
+│   │   └── wsgi.py           ← Application entry point
+│   ├── hrms_app/             ← Main application
+│   │   ├── models.py         ← Employee & Attendance models
+│   │   ├── serializers.py    ← Data validation & serialization
+│   │   ├── views.py          ← API endpoints (ViewSets)
+│   │   ├── exception_handler.py ← Error handling
+│   │   └── apps.py           ← App configuration
+│   ├── manage.py             ← Django CLI tool
+│   ├── requirements.txt       ← Python dependencies
+│   ├── .env.sample           ← Environment variables template
+│   ├── .env.local            ← Local settings (git-ignored)
+│   └── README.md             ← Backend setup guide
 │
-├── frontend/
+├── frontend/                 ← React Frontend
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── Header.jsx
-│   │   │   ├── Navigation.jsx
-│   │   │   ├── AddEmployeeForm.jsx
-│   │   │   ├── EmployeeList.jsx
-│   │   │   ├── AttendanceForm.jsx
-│   │   │   ├── AttendanceList.jsx
-│   │   │   └── Alert.jsx
-│   │   ├── pages/
-│   │   │   ├── EmployeesPage.jsx
-│   │   │   └── AttendancePage.jsx
-│   │   ├── services/
-│   │   │   └── api.js               # API service layer
-│   │   ├── styles/
-│   │   │   └── index.css
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   ├── tailwind.config.js
-│   ├── postcss.config.js
-│   ├── .env.sample
-│   └── .gitignore
+│   │   ├── components/       ← Reusable UI components
+│   │   ├── pages/            ← Full page views
+│   │   ├── services/         ← API service layer
+│   │   ├── styles/           ← CSS styling
+│   │   ├── App.jsx           ← Main React app
+│   │   └── main.jsx          ← Entry point
+│   ├── public/               ← Static assets
+│   ├── index.html            ← HTML template
+│   ├── package.json          ← JavaScript dependencies
+│   ├── vite.config.js        ← Vite configuration
+│   ├── tailwind.config.js    ← Tailwind CSS config
+│   ├── .env.sample           ← Environment variables template
+│   ├── .env.local            ← Local settings (git-ignored)
+│   └── README.md             ← Frontend setup guide
 │
-└── README.md (this file)
+├── .venv/                    ← Python virtual environment
+├── .git/                     ← Git version control
+└── README.md                 ← This file
 ```
 
-## 🗄️ Database Schema
+## Quick Start (5 Minutes)
+
+### Prerequisites
+- Python 3.9+ installed
+- Node.js 16+ installed
+- MongoDB installed locally or MongoDB Atlas account
+- Git installed
+
+### Step 1: Start MongoDB
+
+**Windows:**
+```powershell
+mongod --dbpath C:\data\db
+```
+
+**Mac/Linux:**
+```bash
+mongod --dbpath /data/db
+```
+
+### Step 2: Start Backend (Terminal 1)
+
+```powershell
+cd backend
+
+# Activate Python virtual environment
+.\.venv\Scripts\Activate.ps1
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Copy environment file
+copy .env.sample .env.local
+
+# Start Django server
+python manage.py runserver 0.0.0.0:8000
+```
+
+**Backend will be available at:** `http://localhost:8000/api/`
+
+**Health check:** `http://localhost:8000/api/health/`
+
+### Step 3: Start Frontend (Terminal 2)
+
+```powershell
+cd frontend
+
+# Install JavaScript dependencies
+npm install
+
+# Copy environment file
+copy .env.sample .env.local
+
+# Start development server
+npm run dev
+```
+
+**Frontend will be available at:** `http://localhost:5173`
+
+### Step 4: Access the Application
+
+Open your browser and go to: **`http://localhost:5173`**
+
+Now you can:
+- ✅ Add employees
+- ✅ Mark attendance
+- ✅ View and manage records
+
+## API Endpoints
+
+All endpoints are under `/api/` prefix.
+
+### Health Check
+```
+GET /api/health/
+Response: { "status": "ok" }
+```
+
+### Employee Endpoints
+
+| Action | Endpoint | Method | Status Code |
+|--------|----------|--------|-------------|
+| List all | `/api/employees/` | GET | 200 |
+| Create | `/api/employees/` | POST | 201 |
+| Retrieve | `/api/employees/{id}/` | GET | 200 |
+| Update | `/api/employees/{id}/` | PUT | 200 |
+| Delete | `/api/employees/{id}/` | DELETE | 204 |
+
+#### Example: Create Employee
+```bash
+curl -X POST http://localhost:8000/api/employees/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "employee_id": "EMP001",
+    "name": "John Doe",
+    "email": "john@company.com",
+    "phone": "555-1234",
+    "department": "Engineering",
+    "position": "Senior Developer",
+    "salary": 80000,
+    "hire_date": "2023-01-15T00:00:00Z"
+  }'
+```
+
+### Attendance Endpoints
+
+| Action | Endpoint | Method | Status Code |
+|--------|----------|--------|-------------|
+| List all | `/api/attendance/` | GET | 200 |
+| Mark | `/api/attendance/` | POST | 201 |
+| Retrieve | `/api/attendance/{id}/` | GET | 200 |
+| Update | `/api/attendance/{id}/` | PUT | 200 |
+| Delete | `/api/attendance/{id}/` | DELETE | 204 |
+| Get by employee | `/api/attendance/by_employee/?employee_id={id}` | GET | 200 |
+
+#### Example: Mark Attendance
+```bash
+curl -X POST http://localhost:8000/api/attendance/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "employee_id": "EMP001",
+    "employee_name": "John Doe",
+    "date": "2024-02-07T00:00:00Z",
+    "status": "present",
+    "notes": ""
+  }'
+```
+
+## Database Schema
 
 ### Employee Collection
 ```javascript
 {
   _id: ObjectId,
-  employeeId: String (unique),      // e.g., "EMP001"
-  fullName: String,                  // e.g., "John Doe"
-  email: String (unique),            // e.g., "john@example.com"
-  department: String,                // e.g., "Engineering"
-  status: String,                    // "active" or "inactive", default: "active"
-  createdAt: Timestamp,
-  updatedAt: Timestamp
+  employee_id: String (unique),
+  name: String,
+  email: String (unique),
+  phone: String,
+  department: String,
+  position: String,
+  salary: Integer,
+  hire_date: DateTime,
+  created_at: DateTime,
+  updated_at: DateTime
 }
 ```
 
@@ -119,517 +259,284 @@ HRMS/
 ```javascript
 {
   _id: ObjectId,
-  employeeId: ObjectId (ref: Employee),
-  date: Date,                        // Stored at 00:00:00 UTC
-  status: String,                    // "Present" or "Absent"
-  remarks: String (optional),        // e.g., "Half day"
-  createdAt: Timestamp,
-  updatedAt: Timestamp
+  employee_id: String,
+  employee_name: String,
+  date: DateTime,
+  status: String (present/absent/leave),
+  notes: String,
+  created_at: DateTime,
+  updated_at: DateTime
   
-  // Unique index on (employeeId, date) - enforces one record per employee per date
+  // Unique compound index on (employee_id, date)
 }
 ```
 
-## 🚀 Installation & Setup
+## Validation Rules
 
-### Prerequisites
-- Node.js (v16 or higher)
-- MongoDB (local or cloud instance)
-- npm or yarn
+### Employee
+- **Employee ID**: Required, unique, max 50 characters
+- **Name**: Required, max 255 characters
+- **Email**: Required, unique, valid email format
+- **Phone**: Required, max 20 characters
+- **Department**: Required, max 100 characters
+- **Position**: Required, max 100 characters
+- **Salary**: Required, positive integer
+- **Hire Date**: Required, valid date format
 
-### Backend Setup
+### Attendance
+- **Employee ID**: Required, must exist
+- **Employee Name**: Required
+- **Date**: Required, valid date format
+- **Status**: Required, one of (present, absent, leave)
+- **Notes**: Optional, max 255 characters
+- **Uniqueness**: One record per employee per date
 
-1. **Navigate to backend directory:**
-   ```bash
-   cd backend
-   ```
+## Error Handling
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+All errors return meaningful messages with appropriate HTTP status codes:
 
-3. **Create `.env` file (copy from `.env.sample`):**
-   ```bash
-   cp .env.sample .env
-   ```
-
-4. **Update `.env` with your configuration:**
-   ```env
-   PORT=5000
-   MONGODB_URI=mongodb://localhost:27017/hrms_lite
-   NODE_ENV=development
-   FRONTEND_URL=http://localhost:5173
-   ```
-
-   For MongoDB Atlas (cloud):
-   ```env
-   MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/hrms_lite?retryWrites=true&w=majority
-   ```
-
-5. **Start the server:**
-   ```bash
-   # Development (with auto-reload)
-   npm run dev
-
-   # Production
-   npm start
-   ```
-
-   Server will run on `http://localhost:5000`
-
-### Frontend Setup
-
-1. **Navigate to frontend directory:**
-   ```bash
-   cd frontend
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Create `.env.local` file:**
-   ```bash
-   cp .env.sample .env.local
-   ```
-
-4. **Start development server:**
-   ```bash
-   npm run dev
-   ```
-
-   Frontend will run on `http://localhost:5173`
-
-5. **Build for production:**
-   ```bash
-   npm run build
-   ```
-
-## 📡 API Documentation
-
-### Base URL
-- Development: `http://localhost:5000/api`
-- Production: `https://your-backend-url/api`
-
-### Health Check
-```
-GET /api/health
-Response: { success: true, message: "Server is running" }
-```
-
-### Employee Endpoints
-
-#### Add Employee
-```
-POST /api/employees
-Content-Type: application/json
-
-Request Body:
-{
-  "employeeId": "EMP001",
-  "fullName": "John Doe",
-  "email": "john@example.com",
-  "department": "Engineering"
-}
-
-Response (201 Created):
-{
-  "success": true,
-  "message": "Employee added successfully",
-  "data": {
-    "_id": "...",
-    "employeeId": "EMP001",
-    "fullName": "John Doe",
-    "email": "john@example.com",
-    "department": "Engineering",
-    "status": "active",
-    "createdAt": "2024-02-07T...",
-    "updatedAt": "2024-02-07T..."
-  }
-}
-```
-
-#### Get All Employees
-```
-GET /api/employees
-
-Response (200 OK):
-{
-  "success": true,
-  "data": [
-    { employee objects... }
-  ],
-  "total": 5
-}
-```
-
-#### Get Employee by ID
-```
-GET /api/employees/:id
-
-Response (200 OK):
-{
-  "success": true,
-  "data": { employee object... }
-}
-```
-
-#### Update Employee
-```
-PUT /api/employees/:id
-Content-Type: application/json
-
-Request Body:
-{
-  "fullName": "Jane Doe",
-  "email": "jane@example.com",
-  "department": "HR"
-}
-
-Response (200 OK):
-{
-  "success": true,
-  "message": "Employee updated successfully",
-  "data": { updated employee object... }
-}
-```
-
-#### Delete Employee
-```
-DELETE /api/employees/:id
-
-Response (200 OK):
-{
-  "success": true,
-  "message": "Employee deleted successfully",
-  "data": { deleted employee object... }
-}
-```
-
-### Attendance Endpoints
-
-#### Mark Attendance
-```
-POST /api/attendance
-Content-Type: application/json
-
-Request Body:
-{
-  "employeeId": "507f1f77bcf86cd799439011",  // MongoDB ID
-  "date": "2024-02-07",
-  "status": "Present",
-  "remarks": "Regular day"  // Optional
-}
-
-Response (201 Created):
-{
-  "success": true,
-  "message": "Attendance marked successfully",
-  "data": {
-    "_id": "...",
-    "employeeId": "...",
-    "date": "2024-02-07T00:00:00Z",
-    "status": "Present",
-    "remarks": "Regular day",
-    "createdAt": "...",
-    "updatedAt": "..."
-  }
-}
-```
-
-#### Get All Attendance
-```
-GET /api/attendance?date=2024-02-07&employeeId=507f1f77bcf86cd799439011
-
-Query Parameters (optional):
-- date: Specific date (YYYY-MM-DD)
-- employeeId: Filter by employee
-
-Response (200 OK):
-{
-  "success": true,
-  "data": [ attendance objects... ],
-  "total": 10
-}
-```
-
-#### Get Employee Attendance History
-```
-GET /api/attendance/employee/:employeeId?startDate=2024-02-01&endDate=2024-02-07
-
-Query Parameters (optional):
-- startDate: Start date (YYYY-MM-DD)
-- endDate: End date (YYYY-MM-DD)
-
-Response (200 OK):
-{
-  "success": true,
-  "data": [ attendance objects... ],
-  "total": 7
-}
-```
-
-#### Delete Attendance Record
-```
-DELETE /api/attendance/:id
-
-Response (200 OK):
-{
-  "success": true,
-  "message": "Attendance record deleted successfully",
-  "data": { deleted attendance object... }
-}
-```
-
-### Error Responses
-
-#### 400 Bad Request
+### Success Response
 ```json
 {
-  "success": false,
-  "message": "All fields are required",
-  "errors": ["Field validation errors..."]
+  "data": { /* object or array */ },
+  "message": "Operation successful"
 }
 ```
 
-#### 409 Conflict (Duplicate)
+### Error Response
 ```json
 {
-  "success": false,
-  "message": "Employee ID already exists"
+  "error": "Error message describing what went wrong"
 }
 ```
 
-#### 404 Not Found
-```json
-{
-  "success": false,
-  "message": "Employee not found"
-}
-```
+### HTTP Status Codes
+- `200` - OK (successful GET/PUT)
+- `201` - Created (successful POST)
+- `204` - No Content (successful DELETE)
+- `400` - Bad Request (validation error)
+- `404` - Not Found (resource doesn't exist)
+- `409` - Conflict (duplicate entry)
+- `500` - Server Error
 
-#### 500 Internal Server Error
-```json
-{
-  "success": false,
-  "message": "Internal server error"
-}
-```
+## Deployment
 
-## 🌐 Deployment Guide
+> **📖 For detailed deployment instructions, see [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)**
+
+This section provides a quick overview. Refer to the complete guide for step-by-step instructions with screenshots and troubleshooting tips.
+
+### Frontend Deployment (Render or Vercel)
+
+1. **Connect Repository**
+   - Push code to GitHub
+   - Go to [vercel.com](https://vercel.com)
+   - Import your GitHub repository
+
+2. **Configure**
+   - Set root directory to `frontend`
+   - Add environment variable:
+     ```
+     VITE_API_BASE_URL = https://your-backend-url.onrender.com/api
+     ```
+
+3. **Deploy**
+   - Vercel auto-deploys on every push
+   - Your live URL: `https://your-app.vercel.app`
 
 ### Backend Deployment (Render)
 
-1. **Create Render Account and Connect Repository**
+1. **Connect Repository**
+   - Push code to GitHub
    - Go to [render.com](https://render.com)
-   - Sign up and connect your GitHub/GitLab repository
+   - Create new Web Service
+   - Select your GitHub repository
 
-2. **Create New Web Service**
-   - Click "New+" → "Web Service"
-   - Select your repository
-   - Set build command: `npm install`
-   - Set start command: `npm start`
-
-3. **Configure Environment Variables**
-   - Go to "Environment" tab
-   - Add the following:
+2. **Configure**
+   - **Build Command:** `pip install -r backend/requirements.txt`
+   - **Start Command:** `cd backend && gunicorn hrms_project.wsgi:application`
+   - **Environment Variables:**
      ```
+     DJANGO_SECRET_KEY = <generate-random-key>
+     DEBUG = False
      MONGODB_URI = mongodb+srv://user:password@cluster.mongodb.net/hrms_lite
-     NODE_ENV = production
-     FRONTEND_URL = https://your-frontend-url.vercel.app
-     PORT = 5000
+     ALLOWED_HOSTS = your-app.onrender.com
+     CORS_ALLOWED_ORIGINS = https://your-app.vercel.app
      ```
 
-4. **Deploy**
-   - Click "Deploy Web Service"
-   - Your backend URL: `https://yourapp.onrender.com`
+3. **Deploy**
+   - Render auto-deploys on every push
+   - Your live URL: `https://your-app.onrender.com`
 
-### Frontend Deployment (Vercel)
+### Database (MongoDB Atlas)
 
-1. **Create Vercel Account**
-   - Go to [vercel.com](https://vercel.com)
-   - Sign up and connect your GitHub repository
-
-2. **Import Project**
-   - Click "Add New" → "Project"
-   - Select your repository
-   - Set root directory to `frontend`
-
-3. **Configure Environment Variables**
-   - Under "Environment Variables" add:
-     ```
-     VITE_API_BASE_URL = https://yourapp.onrender.com/api
-     ```
-
-4. **Deploy**
-   - Vercel will auto-deploy on every push
-   - Your frontend URL: `https://your-app.vercel.app`
-
-### Alternative: Deploy Frontend on Netlify
-
-1. **Create Netlify Account**
-   - Go to [netlify.com](https://netlify.com)
-   - Sign up and connect repository
-
-2. **New Site from Git**
-   - Click "Add new site" → "Import an existing project"
-   - Select repository
-   - Set base directory: `frontend`
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-
-3. **Add Environment Variables**
-   - Go to "Site settings" → "Build & deploy" → "Environment"
-   - Add `VITE_API_BASE_URL`
-
-### Using MongoDB Atlas (Cloud)
-
-1. **Create Account at [mongodb.com/cloud/atlas](https://mongodb.com/cloud/atlas)**
+1. **Create Account** - Go to [mongodb.com/cloud/atlas](https://mongodb.com/cloud/atlas)
 
 2. **Create Cluster**
-   - Click "Create" cluster
    - Choose free tier
-   - Select region
+   - Select region closest to you
 
 3. **Get Connection String**
-   - Click "Connect" on your cluster
-   - Choose "Connect your application"
+   - Click "Connect" → "Connect your application"
    - Copy connection string
-   - Replace `<password>` and `<username>`
+   - Replace `<username>`, `<password>`, and database name
 
-4. **Add to Environment Variables**
+4. **Update Environment**
    ```
-   MONGODB_URI = mongodb+srv://user:password@cluster.mongodb.net/hrms_lite?retryWrites=true&w=majority
+   MONGODB_URI = mongodb+srv://user:password@cluster.mongodb.net/hrms_lite
    ```
 
-## 🧪 Testing the Application
+## Local Development
 
-### Test with cURL (Backend)
+### Install Dependencies
 
-```bash
-# Add employee
-curl -X POST http://localhost:5000/api/employees \
-  -H "Content-Type: application/json" \
-  -d '{
-    "employeeId": "EMP001",
-    "fullName": "John Doe",
-    "email": "john@example.com",
-    "department": "Engineering"
-  }'
-
-# Get all employees
-curl http://localhost:5000/api/employees
-
-# Mark attendance
-curl -X POST http://localhost:5000/api/attendance \
-  -H "Content-Type: application/json" \
-  -d '{
-    "employeeId": "507f1f77bcf86cd799439011",
-    "date": "2024-02-07",
-    "status": "Present"
-  }'
+**Backend:**
+```powershell
+cd backend
+pip install -r requirements.txt
 ```
 
-### Test Frontend UI
-1. Open `http://localhost:5173`
-2. Add employees via the form
-3. View employees in the table
-4. Mark attendance for employees
-5. View attendance records
+**Frontend:**
+```powershell
+cd frontend
+npm install
+```
 
-## ✅ Validation Rules
+### Environment Setup
 
-### Employee
-- **Employee ID**: Required, unique, max 20 characters
-- **Full Name**: Required, 2-100 characters
-- **Email**: Required, unique, valid format
-- **Department**: Required, 2-50 characters
+**Backend (.env.local):**
+```env
+DJANGO_SECRET_KEY=your-secret-key-here
+DEBUG=True
+MONGODB_URI=mongodb://localhost:27017/hrms_lite
+ALLOWED_HOSTS=localhost,127.0.0.1
+CORS_ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
+```
 
-### Attendance
-- **Employee ID**: Required, must exist in database
-- **Date**: Required, valid date format
-- **Status**: Required, must be "Present" or "Absent"
-- **Remarks**: Optional, max 200 characters
-- **Uniqueness**: One record per employee per date
+**Frontend (.env.local):**
+```env
+VITE_API_BASE_URL=http://localhost:8000/api
+```
 
-## 📋 Assumptions & Limitations
+### Run Locally
 
-### Assumptions
-1. Single admin user (no authentication implemented)
-2. Monthly data volume is reasonable for MongoDB
-3. Application runs within organizational firewall
-4. Attendance marked at end of day or next day
-5. No real-time notifications needed
+**Backend:**
+```powershell
+cd backend
+python manage.py runserver
+```
 
-### Limitations
-1. **No Authentication/Authorization** - Implement JWT/OAuth for production
-2. **No User Roles** - Only admin functionality available
-3. **No Audit Trail** - No history of who changed what
-4. **No Bulk Operations** - One record at a time
-5. **No Data Export** - No CSV/Excel export feature
-6. **No Notifications** - No email/SMS integration
-7. **No Advanced Reporting** - Only basic views
-8. **No Mobile App** - Web-only for now
+**Frontend:**
+```powershell
+cd frontend
+npm run dev
+```
 
-### Future Enhancements
-- User authentication and role-based access
-- Advanced analytics and reporting
-- Export to CSV/Excel/PDF
-- Email notifications
-- Mobile app (React Native)
-- Dashboard with statistics
-- Leave management
-- Payroll integration
-- Multi-company support
+## Troubleshooting
 
-## 🛠️ Troubleshooting
-
-### MongoDB Connection Issues
+### MongoDB Connection Error
 ```
 Error: connect ECONNREFUSED
-Solution: Ensure MongoDB is running locally or use cloud MongoDB Atlas
+```
+**Solution:** Ensure MongoDB is running on port 27017
+```powershell
+mongod --dbpath C:\data\db
 ```
 
 ### CORS Error
 ```
 Error: Access to XMLHttpRequest blocked by CORS
-Solution: Ensure FRONTEND_URL is correctly set in backend .env
 ```
+**Solution:** Ensure `CORS_ALLOWED_ORIGINS` in `.env.local` matches your frontend URL
 
 ### Port Already in Use
 ```
-Error: listen EADDRINUSE: address already in use :::5000
-Solution: Change PORT in .env or kill process: lsof -ti:5000 | xargs kill -9
+Error: Address already in use
 ```
+**Solution:** 
+- Backend: Change port in command: `python manage.py runserver 0.0.0.0:8001`
+- Frontend: The frontend will auto-select another port
 
 ### Module Not Found
 ```
-Error: Cannot find module 'express'
-Solution: Run npm install in the respective directory
+Error: No module named 'django'
 ```
+**Solution:** Install dependencies: `pip install -r requirements.txt`
 
-## 📖 Resources
+## Assumptions & Limitations
 
-- [Express.js Documentation](https://expressjs.com/)
-- [MongoDB Mongoose Documentation](https://mongoosejs.com/)
-- [React Documentation](https://react.dev/)
-- [Vite Documentation](https://vitejs.dev/)
-- [Tailwind CSS Documentation](https://tailwindcss.com/)
+### Assumptions
+1. Single admin user (no authentication required as per requirements)
+2. Basic HR operations only (no payroll, leaves, etc.)
+3. One employee per record (not supporting multiple positions)
+4. Attendance marked at end of day or next day
+5. No real-time notifications
 
-## 📝 License
+### Limitations
+1. **No User Authentication** - Single admin user only
+2. **No Role-Based Access Control** - Not required for HRMS Lite
+3. **No Audit Trail** - No history of who changed what
+4. **No Bulk Operations** - One record at a time
+5. **No Data Export** - No CSV/Excel export feature
+6. **No File Uploads** - No employee photos or documents
+7. **No Email Notifications** - No automated emails
+8. **Local Development Only** - MongoDB Atlas setup required for production
 
-This project is open source and available under the MIT License.
+## Future Enhancements (Bonus Features)
 
-## 📞 Support
+- [ ] Filter attendance records by date range
+- [ ] Display total present/absent days per employee
+- [ ] Dashboard summary with statistics
+- [ ] User authentication and authorization
+- [ ] Email notifications
+- [ ] Advanced reporting and analytics
+- [ ] Photo uploads for employees
+- [ ] Leave management
+- [ ] Payroll integration
+
+## Submission
+
+### Required Links
+- **Live Application URL:** [Add your Vercel URL]
+- **GitHub Repository:** [Add your GitHub URL]
+- **Deployed Backend:** [Add your Render URL]
+
+### How to Verify
+1. Open live application URL
+2. Add employees through the UI
+3. Mark attendance
+4. Verify data persists in MongoDB
+5. Check backend API directly at `/api/` endpoints
+
+## README Files
+
+- **Root README.md** - This file (project overview & setup)
+- **backend/README.md** - Backend-specific configuration
+- **frontend/README.md** - Frontend-specific setup
+
+## Code Quality
+
+- ✅ Modular and reusable components
+- ✅ Proper error handling
+- ✅ Environment-based configuration
+- ✅ Server-side validation
+- ✅ Clean code structure
+- ✅ Professional naming conventions
+- ✅ Meaningful comments where needed
+
+## License
+
+MIT License - Feel free to use this project for learning or as a base for your own applications.
+
+## Support
 
 For issues or questions:
 1. Check the Troubleshooting section
-2. Review API documentation
-3. Check browser console for client-side errors
-4. Check server logs for backend errors
+2. Review backend/README.md and frontend/README.md
+3. Check browser console for frontend errors
+4. Check terminal for backend errors
 
 ---
 
-**Ready to deploy?** Follow the deployment guide above and your HRMS Lite will be live in minutes!
+**Built with ❤️ for full-stack development**
+
+Last Updated: February 7, 2026
